@@ -5,15 +5,13 @@ pipeline {
 
         stage('Build Docker Image') {
             steps {
-                script {
-                    docker.build("node-app")
-                }
+                bat 'docker build -t node-app .'
             }
         }
 
         stage('Run Container') {
             steps {
-                sh "docker run -d -p 3000:3000 node-app"
+                bat 'docker run -d -p 3000:3000 node-app'
             }
         }
     }
